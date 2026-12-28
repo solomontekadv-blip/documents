@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>ארבע בדיקות לפני חיפוש | נטע שגב</title>
+<style>
+@font-face{font-family:Frank;font-weight:900;src:url("fonts/frank-ruhl-libre-hebrew-900.woff2") format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:Frank;font-weight:900;src:url("fonts/frank-ruhl-libre-latin-900.woff2") format("woff2");unicode-range:U+0000-058F,U+2000-206F,U+20AA}
+@font-face{font-family:Heebo;font-weight:400;src:url("fonts/heebo-hebrew-400.woff2") format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:700;src:url("fonts/heebo-hebrew-700.woff2") format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:Heebo;font-weight:400;src:url("fonts/heebo-latin-400.woff2") format("woff2");unicode-range:U+0000-058F,U+2000-206F,U+20AA}
+@font-face{font-family:Heebo;font-weight:700;src:url("fonts/heebo-latin-700.woff2") format("woff2");unicode-range:U+0000-058F,U+2000-206F,U+20AA}
+@font-face{font-family:Plex;font-weight:700;src:url("fonts/ibm-plex-sans-hebrew-hebrew-700.woff2") format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:Plex;font-weight:700;src:url("fonts/ibm-plex-sans-hebrew-latin-700.woff2") format("woff2");unicode-range:U+0000-058F,U+2000-206F,U+20AA}
+@font-face{font-family:Karantina;font-weight:700;src:url("fonts/karantina-hebrew-700.woff2") format("woff2");unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:Karantina;font-weight:700;src:url("fonts/karantina-latin-700.woff2") format("woff2");unicode-range:U+0000-058F,U+2000-206F,U+20AA}
+@page{size:1080px 1350px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#ccc;font:400 48px/1.35 Heebo,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.editorial{--ink:#152e32;--paper:#fff5df;--brand:#b63718;--second:#ffad79;--display:900 110px/1 Frank}
+.poster{--ink:#17141f;--paper:#f5f2ff;--brand:#5d31c0;--second:#dcff40;--display:700 162px/.9 Karantina}
+.studio{--ink:#102039;--paper:#f1f6ff;--brand:#164ac8;--second:#85e4ff;--display:700 94px/1.06 Plex}
+.journal{--ink:#142f26;--paper:#fcf5df;--brand:#884117;--second:#ffcc71;--display:700 94px/1.04 Heebo}
+section{--bg:var(--paper);--fg:var(--ink);--accent:var(--brand);width:1080px;height:1350px;margin:auto;padding:62px 72px;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;gap:32px;break-inside:avoid;break-after:page}
+section:last-of-type{break-after:auto}
+.dark{--bg:var(--ink);--fg:var(--paper);--accent:var(--second)}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:24px;font-size:36px;font-weight:700}
+header{padding-bottom:20px;border-bottom:3px solid}
+header:before{content:"";width:22px;height:22px;border:5px solid var(--accent);border-radius:50%;box-shadow:inset 0 0 0 5px var(--bg);background:var(--accent)}
+header span{margin-left:auto}
+footer{margin-top:auto;color:var(--accent)}
+main{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:28px}
+h1,h2,p,figure,blockquote{margin:0;text-wrap:balance}
+h1,h2,blockquote{font:var(--display)}
+em,strong{font-style:normal;color:var(--accent)}
+p{max-width:930px}
+figure{display:grid;align-content:center;gap:18px}
+svg,img{display:block;width:100%;height:auto}
+figure>svg{max-height:494px}
+.avatar{width:82px;height:82px;border-radius:50%;object-fit:cover}
+.photo img,.screen{height:490px;object-fit:cover;object-position:var(--focus,50% 38%)}
+.screen{object-fit:contain;background:var(--bg)}
+.cover h1,.photo h1,.end h2{font-size:1.14em}
+.cover main,.photo main,.end main{font:var(--display)}
+main p{font:400 48px/1.35 Heebo,sans-serif}
+.cover h1:only-child,.end h2:only-child{font-size:1.42em}
+.big b{font:var(--display);font-size:300px;color:var(--accent)}
+.pair,.before .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pair>div,.chat div,.check li{padding:30px;border:3px solid currentColor}
+.before .pair{grid-template-columns:1fr}
+.before .pair>:last-child,.chat div:last-child{background:var(--fg);color:var(--bg)}
+.check ul{list-style:none;padding:0;display:grid;gap:24px}
+.check li:before{content:"✓";margin-left:25px;color:var(--accent)}
+.quote blockquote{border-inline-start:12px solid var(--accent);padding-inline-start:36px}
+.bars{display:grid;gap:30px;font-size:40px}
+.bars div{border-bottom:4px solid}
+.bars div:after{content:"";display:block;background:var(--accent);height:54px;width:var(--value)}
+.chat{display:grid;gap:24px}
+.chat div{border-radius:32px 32px 0 32px;max-width:85%}
+.chat div:last-child{justify-self:end;border-radius:32px 32px 32px 0}
+.editorial footer{border-top:2px solid;padding-top:18px}
+.editorial .step figure,.journal .map figure{order:1}
+.poster header{border:0;padding:0}
+.poster header:before{border-radius:0;transform:skew(-20deg);width:68px;box-shadow:none}
+.poster .cover,.poster .end{background:var(--second);color:var(--ink);--accent:var(--brand)}
+.poster .cover h1,.poster .end h2{font-size:1.28em}
+.poster .compare main,.studio .map main{display:grid;grid-template-columns:1fr 1fr;align-content:center;align-items:center;gap:52px 26px}
+.poster .compare figure,.studio .map figure{grid-column:1/-1;grid-row:2}
+.poster .compare p,.studio .map p{font-size:42px}.studio .map h2{font-size:62px}
+.poster footer{font-weight:700;border-right:16px solid;padding-right:20px}
+.studio header{border:0;padding:0}
+.studio header b{padding:8px 28px;border-radius:50px;background:var(--fg);color:var(--bg)}
+.studio figure{padding:24px;border-radius:40px;background:color-mix(in srgb,var(--fg) 7%,var(--bg));border:2px solid color-mix(in srgb,var(--fg) 22%,var(--bg))}
+.studio .cover main{flex-direction:column-reverse}
+.studio .step figure{order:-1}
+.studio .cover p{order:-1}
+.studio .cover figure{order:1}
+.journal section{background-image:radial-gradient(color-mix(in srgb,var(--fg) 13%,transparent) 1.6px,transparent 2px);background-size:30px 30px}
+.journal header{border-bottom:3px dashed}
+.journal figure{transform:rotate(-2deg);padding:18px;background:var(--bg);border:3px solid;box-shadow:10px 10px var(--accent)}
+.journal .cover figure,.journal .end figure{transform:rotate(2deg)}
+.journal .compare figure{order:-1}
+.journal .step p{order:-1}
+.journal .step h2{order:-2}
+.journal footer{border-bottom:4px solid}
+@media print{body{width:1080px}}
+.poster .cover h1{font-size:1.19em}.journal figure{margin-inline:14px}
+
+.cover:not(:has(figure)) main,.end:not(:has(figure)) main{justify-content:center;gap:80px}
+.cover:not(:has(figure)) h1{border-bottom:14px solid var(--accent);padding-bottom:58px;font-size:1.29em}
+.photo:not(:has(img)) figure{display:none}
+.photo:not(:has(img)) h1{font-size:1.28em}
+.big main{align-items:center;text-align:center}
+.big b{line-height:1;border-bottom:12px solid}
+.quote main{justify-content:center;gap:60px}
+.quote blockquote{font-size:100px}
+.poster .quote blockquote{font-size:136px}
+.before .pair>div{padding:50px}
+.studio .pair>div,.studio .check li{border-radius:26px}
+.journal .check li{border-style:dashed}
+.poster .check li{border-width:0 16px 4px 0}
+.check li,.chat div,.pair>div{font:400 48px/1.32 Heebo,sans-serif}
+
+.journal h1,.journal h2{border-inline-start:14px solid var(--accent);padding-inline-start:28px}
+.journal footer{align-self:flex-start}
+.stages,.swatches{display:grid;text-align:center;grid-template-columns:repeat(3,1fr);gap:0}
+.swatches{grid-template-columns:1fr 1fr}
+.swatches span:before{content:"";display:inline-block;width:38px;height:38px;border-radius:50%;vertical-align:middle;margin-inline-end:16px;background:#fa693b}
+.swatches span+span:before{background:#269ed2}
+.photo{position:relative;isolation:isolate}
+section.photo:has(img){--fg:#fff;--bg:#101820;--accent:#fff;background:var(--bg)}
+section.photo:has(img) figure{position:absolute;inset:0;z-index:-1;margin:0;padding:0;border:none;border-radius:0;box-shadow:none;transform:none;display:block}
+.photo figure img{width:100%;height:100%;object-fit:cover}
+.photo figure:after{content:"";position:absolute;inset:0;background:linear-gradient(#071017e6,#071017bd 37%,#071017a6 47%,transparent 57%,transparent 82%,#071017ca 91%,#071017ee)}
+.photo main{justify-content:flex-start;gap:24px}
+.photo h1{font-size:1.16em}
+.photo:has(img) h1{font-size:116px;line-height:1.05}
+.poster .photo:has(img) h1{font-size:151px;line-height:.94}
+.photo:has(img) em{color:var(--second)}
+.photo footer{margin-top:16px}
+.photo:has(img) header{padding:0;border:0}
+.photo:has(img) p{font-size:45px}
+.photo:has(img) footer{border-top:0;padding-top:0}
+
+
+.v{--soft:color-mix(in srgb,var(--accent) 9%,var(--bg));--mid:color-mix(in srgb,var(--fg) 28%,var(--bg));--tile:color-mix(in srgb,var(--fg) 8%,var(--bg));font:400 52px/1.25 Heebo,sans-serif;display:grid;gap:22px;color:var(--fg);text-align:right;min-width:0;min-height:580px;width:100%;align-content:stretch;padding:32px;background:var(--soft)}
+section:has(.v) main{justify-content:center;gap:38px}
+section:has(.v) figure.v{background:var(--soft);padding:32px;border:0;margin:0}
+.journal section:has(.v) figure.v{transform:none}
+.poster section:has(.v):is(.cover,.end){--bg:var(--second);--fg:var(--ink)}
+.v strong,.v b{font-weight:700}
+.v small,.v figcaption{font-size:40px;text-wrap:balance}
+.v>div,.v>aside,.v>article{padding:24px 30px;border-radius:20px;background:var(--bg);align-content:center}
+.v aside,.v .tone,.v.flow div:last-child,.v mark{background:var(--accent);color:var(--bg)}
+.v.talk>div{justify-self:start;border-radius:32px 32px 0 32px}
+.v.talk>aside{justify-self:end;border-radius:32px 32px 32px 0}
+.v.note article{border-inline-start:14px solid var(--accent);border-radius:0}
+.v.mail div,.v.fields div{border-bottom:3px solid var(--mid);border-radius:0}
+.v.mail article{background:var(--fg);color:var(--bg)}
+.v.mail b,.v.fields b{display:inline-block;min-width:32%;color:var(--accent)}
+.v table{border-collapse:collapse;width:100%;font:inherit;background:var(--bg);height:520px}
+.v td,.v th{padding:16px;border:3px solid var(--mid);font-size:46px}
+.v th{background:var(--fg);color:var(--bg)}
+.v.week td,.v.week th{text-align:center;padding:16px 2px;font-size:40px;width:20%}
+.v.week td{background-image:repeating-linear-gradient(transparent 0 92px,var(--mid) 93px 94px)}
+.v.week .tone{background-image:none;font-weight:700}
+.v.hbar div,.v.vbar div{padding:0;background:none}
+.v.hbar div:after,.v.vbar div:before{content:"";display:block;background:var(--fg);border-radius:8px}
+.v.hbar div:after{height:96px;width:var(--value);margin-top:10px}
+.v.hbar div+div:after,.v.vbar div+div:before{background:var(--accent)}
+.v.vbar{grid-template-columns:1fr 1fr;align-items:end}
+.v.vbar div{text-align:center}
+.v.vbar div:before{height:calc(340px * var(--fraction));width:65%;margin:0 auto 15px}
+.v.vbar figcaption{grid-column:1/-1}
+.v.ring{grid-template-columns:490px 1fr;align-items:center}
+.v.ring div{display:grid;place-items:center;border-radius:50%;height:490px;background:radial-gradient(circle,var(--bg) 49%,transparent 50%),conic-gradient(var(--accent) var(--value),var(--mid) 0);font:bold 104px Heebo}
+.v.flow{grid-template-columns:repeat(3,1fr);gap:48px;text-align:center;align-items:start;font-weight:bold}
+.v.flow div{position:relative;padding:75px 0}
+.v.flow div:nth-child(2){align-self:center}
+.v.flow div:last-child{align-self:end}
+.v.flow div+div:before{content:"↙";position:absolute;right:-49px;top:-6px;font-size:51px;color:var(--accent)}
+.v.time,.v.route{gap:12px}
+.v.time div,.v.route div{position:relative;padding:20px 82px 20px 16px}
+.v.time div{display:grid;grid-template-columns:114px 1fr 1fr;align-items:center;font-size:48px}
+.v.time svg{width:88px;color:var(--accent)}
+.v.time div:before,.v.route div:before{content:"";position:absolute;right:26px;top:calc(50% - 14px);width:28px;height:28px;background:var(--accent);border-radius:50%}
+.v.time div:not(:last-child):after,.v.route div:not(:last-child):after{content:"";position:absolute;right:37px;top:50%;height:calc(100% + 12px);width:6px;background:var(--accent);z-index:1}
+.v.route div{border-radius:0}
+.v.edit b{display:block;font-size:42px;margin-bottom:20px}
+.v.edit{font-size:61px}
+.v.said q{font:bold 74px/1.2 Heebo;quotes:none;border-inline-start:12px solid var(--accent);padding-inline-start:30px;align-content:center}
+.v.said q:before{content:"״\2060"}
+.v.said q:after{content:"\2060״"}
+.v.meet{grid-template-columns:1fr 1fr;text-align:center;align-items:center}
+.v.meet svg{grid-column:1/-1}
+.v.meet b:first-of-type{color:var(--accent)}
+.v.list div{padding:16px 26px;font-weight:bold}
+.v.list div:before{content:"";display:inline-block;border:5px solid var(--accent);width:34px;height:34px;border-radius:8px;margin-inline-end:32px}
+.v.list div:first-child{background:var(--accent);color:var(--bg)}
+.v.list div:first-child:before{border-color:currentColor}
+.v.cost{grid-template-columns:1fr 1fr;font-size:56px;line-height:1.38}
+.v.cost svg{width:144px;margin-bottom:16px}
+.v.cost b{display:block;font-size:50px;border-bottom:4px solid;padding-bottom:18px;margin-bottom:24px}
+section:has(.v) figure.scene{padding:0;overflow:hidden}
+figure.v>svg{max-height:none}
+.v.dial,.v.said{align-content:center}
+.v.dial svg{height:410px}
+.v.scene{min-height:0;align-content:center}
+.studio section.cover:has(.v) main{flex-direction:column}
+.studio section.cover:has(.v) p{order:2}
+section.cover:has(.v) p{font-weight:700;font-size:56px}
+.poster section:has(.v) h1,.poster section.end:has(.v) h2{font-size:164px}
+.poster .v>*{border-radius:0}
+
+</style></head>
+<body class="editorial">
+<!-- דוגמה בדויה. מספרים ונתוני תרשים רק מהמשתמשים. יש להחליף גם את הכותרת והחתימה. -->
+<section class="cover dark">
+<header><span>נטע שגב</span><b>חיפוש מטיילים</b></header>
+<main><h1><em>ארבע בדיקות</em><br>לפני שמשגרים<br>רחפן לחיפוש</h1>
+<figure><svg viewBox="0 0 920 426" role="img" aria-label="רחפן סורק שביל בין הרים" stroke-linecap="round" stroke-linejoin="round"><circle cx="745" cy="111" r="80" fill="var(--accent)"/><path d="M30 145H155M90 118H231M640 219H876" fill="none" stroke="currentColor" stroke-width="3" /><path d="M0 296L110 211L211 265L328 185L502 301L652 201L743 246L825 161L920 220V380H0Z" fill="currentColor" stroke="none" stroke-width="0" opacity=".18"/><path d="M0 306L125 244L282 324L420 279L620 336L798 227L920 298V400H0Z" fill="currentColor" stroke="none" stroke-width="0" opacity=".4"/><path d="M0 299L190 357L339 335L526 377L729 319L920 288V420H0Z" fill="currentColor" stroke="none" stroke-width="0" /><path d="M76 384Q219 371 302 389T550 389T880 333" fill="none" stroke="var(--bg)" stroke-width="4" stroke-dasharray="14 13"/><path d="M397 135L240 355L565 355Z" fill="var(--accent)" stroke="none" stroke-width="0" opacity=".26"/><g transform="translate(397 26) scale(.82)"><path d="M35 64L188 20V0M120 86L138 40" fill="none" stroke="currentColor" stroke-width="20" /><rect x="90" y="-9" width="196" height="13" rx="8" fill="currentColor"/><rect x="42" y="23" width="173" height="11" rx="5" fill="currentColor"/><path d="M55 82L92 145H110" fill="none" stroke="currentColor" stroke-width="10" /><g transform="scale(-1 1)"><path d="M35 64L188 20V0M120 86L138 40" fill="none" stroke="currentColor" stroke-width="20" /><rect x="90" y="-9" width="196" height="13" rx="8" fill="currentColor"/><rect x="42" y="23" width="173" height="11" rx="5" fill="currentColor"/><path d="M55 82L92 145H110" fill="none" stroke="currentColor" stroke-width="10" /></g><path d="M-108 49L-70 32H70L108 49L75 96H-75Z" fill="currentColor" stroke="none" stroke-width="0" /><rect x="-40" y="86" width="80" height="58" rx="12" fill="currentColor"/><circle cx="0" cy="114" r="23" fill="var(--bg)"/><circle cx="0" cy="114" r="14" fill="var(--accent)"/><rect x="-49" y="51" width="98" height="10" rx="5" fill="var(--accent)"/></g><circle cx="398" cy="350" r="18" fill="var(--accent)"/><circle cx="398" cy="350" r="7" fill="var(--bg)"/></svg></figure>
+<p>דקה וחצי על הקרקע חוסכת סוללה באוויר.</p></main>
+<footer>מדפדפים שמאלה<svg width="118" height="48" style="width:118px" viewBox="0 0 118 48"><path d="M114 24H6L27 4M6 24L27 44" fill="none" stroke="var(--accent)" stroke-width="6" /></svg></footer></section>
+<section class="compare">
+<header><span>נטע שגב</span><b>תנאי האור</b></header>
+<main><h2>מה השעה?</h2>
+<figure><svg viewBox="0 0 920 365" role="img" aria-label="בתרמית החולצה והסלעים דומים בצבע. במצלמה רגילה החולצה בולטת." stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="0" width="446" height="360" rx="20" fill="#b1def0"/><circle cx="340" cy="65" r="37" fill="#f6ce94"/><path d="M0 164L121 72L219 164L314 108L446 167V331H0Z" fill="#d0ae82" stroke="none" stroke-width="0" /><path d="M0 224L82 139L181 201L287 164L446 202V342H0Z" fill="#8c583c" stroke="none" stroke-width="0" /><rect x="0" y="295" width="446" height="65" rx="15" fill="#8c583c"/><g transform="translate(21 275) scale(1)"><path d="M0 0L19 -43L68 -61L107 -19L96 6Z" fill="#f6ce94" stroke="none" stroke-width="0" /><path d="M68 -61L54 -13L0 0L96 6L107 -19Z" fill="#d0ae82" stroke="none" stroke-width="0" /></g><g transform="translate(115 219) scale(0.75)"><path d="M0 0L19 -43L68 -61L107 -19L96 6Z" fill="#f6ce94" stroke="none" stroke-width="0" /><path d="M68 -61L54 -13L0 0L96 6L107 -19Z" fill="#d0ae82" stroke="none" stroke-width="0" /></g><g transform="translate(317 255) scale(1)"><path d="M0 0L19 -43L68 -61L107 -19L96 6Z" fill="#f6ce94" stroke="none" stroke-width="0" /><path d="M68 -61L54 -13L0 0L96 6L107 -19Z" fill="#d0ae82" stroke="none" stroke-width="0" /></g><g transform="translate(248 318) scale(0.6)"><path d="M0 0L19 -43L68 -61L107 -19L96 6Z" fill="#f6ce94" stroke="none" stroke-width="0" /><path d="M68 -61L54 -13L0 0L96 6L107 -19Z" fill="#d0ae82" stroke="none" stroke-width="0" /></g><g transform="translate(61 327) scale(0.48)"><path d="M0 0L19 -43L68 -61L107 -19L96 6Z" fill="#f6ce94" stroke="none" stroke-width="0" /><path d="M68 -61L54 -13L0 0L96 6L107 -19Z" fill="#d0ae82" stroke="none" stroke-width="0" /></g><path d="M210 246L197 293M210 246L229 291" fill="none" stroke="#162f3c" stroke-width="13" /><rect x="189" y="183" width="42" height="70" rx="15" fill="#00e5ed"/><path d="M192 199L170 235M228 199L248 233" fill="none" stroke="#00e5ed" stroke-width="11" /><circle cx="210" cy="160" r="18" fill="#f6ce94"/><path d="M151 158V128H181M238 128H268V158M151 284V314H181M238 314H268V284" fill="none" stroke="#fff" stroke-width="4" /><g transform="translate(474 0)"><rect x="0" y="0" width="446" height="360" rx="20" fill="#382478"/><circle cx="340" cy="65" r="37" fill="#ffe16e"/><path d="M0 164L121 72L219 164L314 108L446 167V331H0Z" fill="#9f3381" stroke="none" stroke-width="0" /><path d="M0 224L82 139L181 201L287 164L446 202V342H0Z" fill="#ef5933" stroke="none" stroke-width="0" /><rect x="0" y="295" width="446" height="65" rx="15" fill="#ef5933"/><g transform="translate(21 275) scale(1)"><path d="M0 0L19 -43L68 -61L107 -19L96 6Z" fill="#ffe16e" stroke="none" stroke-width="0" /><path d="M68 -61L54 -13L0 0L96 6L107 -19Z" fill="#9f3381" stroke="none" stroke-width="0" /></g><g transform="translate(115 219) scale(0.75)"><path d="M0 0L19 -43L68 -61L107 -19L96 6Z" fill="#ffe16e" stroke="none" stroke-width="0" /><path d="M68 -61L54 -13L0 0L96 6L107 -19Z" fill="#9f3381" stroke="none" stroke-width="0" /></g><g transform="translate(317 255) scale(1)"><path d="M0 0L19 -43L68 -61L107 -19L96 6Z" fill="#ffe16e" stroke="none" stroke-width="0" /><path d="M68 -61L54 -13L0 0L96 6L107 -19Z" fill="#9f3381" stroke="none" stroke-width="0" /></g><g transform="translate(248 318) scale(0.6)"><path d="M0 0L19 -43L68 -61L107 -19L96 6Z" fill="#ffe16e" stroke="none" stroke-width="0" /><path d="M68 -61L54 -13L0 0L96 6L107 -19Z" fill="#9f3381" stroke="none" stroke-width="0" /></g><g transform="translate(61 327) scale(0.48)"><path d="M0 0L19 -43L68 -61L107 -19L96 6Z" fill="#ffe16e" stroke="none" stroke-width="0" /><path d="M68 -61L54 -13L0 0L96 6L107 -19Z" fill="#9f3381" stroke="none" stroke-width="0" /></g><path d="M210 246L197 293M210 246L229 291" fill="none" stroke="#ff8841" stroke-width="13" /><rect x="189" y="183" width="42" height="70" rx="15" fill="#ffdc60"/><path d="M192 199L170 235M228 199L248 233" fill="none" stroke="#ffdc60" stroke-width="11" /><circle cx="210" cy="160" r="18" fill="#ffe16e"/><path d="M151 158V128H181M238 128H268V158M151 284V314H181M238 314H268V284" fill="none" stroke="#fff" stroke-width="4" /></g></svg><div class="row"><span>מצלמה תרמית</span><span>מצלמה רגילה</span></div></figure>
+<p>בצהריים הסלעים חמים וקשה להבדיל בינם לבין מטייל במצלמה התרמית.</p></main>
+<footer>מתחילים במצלמה הרגילה.</footer></section>
+<section class="step">
+<header><span>נטע שגב</span><b>דוגמה לצבעי הלבוש</b></header>
+<main><h2>מה המטייל לבש?</h2>
+<figure><svg viewBox="0 0 920 355" role="img" aria-label="דוגמה בלבד לצבעי חולצה ותיק" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(535 0)"><path d="M30 93L131 36Q179 101 227 36L328 93L292 178L252 157V336H106V157L66 178Z" fill="#fa693b" stroke="currentColor" stroke-width="6" /><path d="M109 47Q179 144 248 47M105 313H252" fill="none" stroke="currentColor" stroke-width="5" /><path d="M182 135H231V184L207 196L182 184Z" fill="none" stroke="currentColor" stroke-width="4" /></g><g transform="translate(43 0)"><path d="M125 69V31Q125 6 152 6H179Q207 6 207 31V69M67 123Q0 111 23 283H58M269 123Q330 112 306 283H268" fill="none" stroke="currentColor" stroke-width="13" /><path d="M52 308V141Q52 40 161 40Q277 40 277 141V308Q277 339 245 339H86Q52 339 52 308Z" fill="#269ed2" stroke="currentColor" stroke-width="7" /><path d="M83 163Q83 81 161 81Q245 81 245 163M234 123V156" fill="none" stroke="currentColor" stroke-width="6" /><rect x="83" y="189" width="162" height="122" rx="22" fill="#144668"/><path d="M99 222H228M125 224V249" fill="none" stroke="#fff" stroke-width="5" /><path d="M164 108L189 135L164 162L139 135Z" fill="#ffe4a2" stroke="none" stroke-width="0" /></g></svg><div class="row swatches"><span>חולצה כתומה</span><span>תיק כחול</span></div></figure>
+<p>שואלים את המשפחה באיזה צבע היו החולצה והתיק.</p></main>
+<footer>מחפשים את שני הצבעים יחד.</footer></section>
+<section class="map dark">
+<header><span>נטע שגב</span><b>אזור החיפוש</b></header>
+<main><h2>איפה ראו אותו<br>לאחרונה?</h2>
+<figure><svg viewBox="0 0 920 470" role="img" aria-label="נקודת התצפית האחרונה בתוך ריבוע חיפוש מסומן" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="0" width="920" height="470" rx="0" fill="#eee9ce"/><g transform="translate(125 110) rotate(-22)" fill="none" stroke="#afaf83" stroke-width="2.6"><path d="M32 0C32 23 10 23 0 23S-32 11 -32 0S-10 -23 0 -23S32 -23 32 0Z"/><path d="M64 0C64 46 21 46 0 46S-64 23 -64 0S-21 -46 0 -46S64 -46 64 0Z"/><path d="M96 0C96 69 32 69 0 69S-96 34 -96 0S-32 -69 0 -69S96 -69 96 0Z"/><path d="M128 0C128 92 42 92 0 92S-128 46 -128 0S-42 -92 0 -92S128 -92 128 0Z"/><path d="M160 0C160 115 53 115 0 115S-160 57 -160 0S-53 -115 0 -115S160 -115 160 0Z"/><path d="M192 0C192 138 64 138 0 138S-192 69 -192 0S-64 -138 0 -138S192 -138 192 0Z"/></g><g transform="translate(420 374) rotate(22)" fill="none" stroke="#afaf83" stroke-width="2.6"><path d="M33 0C33 20 11 20 0 20S-33 10 -33 0S-11 -20 0 -20S33 -20 33 0Z"/><path d="M66 0C66 40 22 40 0 40S-66 20 -66 0S-22 -40 0 -40S66 -40 66 0Z"/><path d="M99 0C99 60 33 60 0 60S-99 30 -99 0S-33 -60 0 -60S99 -60 99 0Z"/><path d="M132 0C132 80 44 80 0 80S-132 40 -132 0S-44 -80 0 -80S132 -80 132 0Z"/><path d="M165 0C165 100 55 100 0 100S-165 50 -165 0S-55 -100 0 -100S165 -100 165 0Z"/><path d="M198 0C198 120 66 120 0 120S-198 60 -198 0S-66 -120 0 -120S198 -120 198 0Z"/></g><g transform="translate(813 140) rotate(35)" fill="none" stroke="#afaf83" stroke-width="2.6"><path d="M30 0C30 24 10 24 0 24S-30 12 -30 0S-10 -24 0 -24S30 -24 30 0Z"/><path d="M60 0C60 48 20 48 0 48S-60 24 -60 0S-20 -48 0 -48S60 -48 60 0Z"/><path d="M90 0C90 72 30 72 0 72S-90 36 -90 0S-30 -72 0 -72S90 -72 90 0Z"/><path d="M120 0C120 96 40 96 0 96S-120 48 -120 0S-40 -96 0 -96S120 -96 120 0Z"/><path d="M150 0C150 120 50 120 0 120S-150 60 -150 0S-50 -120 0 -120S150 -120 150 0Z"/><path d="M180 0C180 144 60 144 0 144S-180 72 -180 0S-60 -144 0 -144S180 -144 180 0Z"/><path d="M210 0C210 168 70 168 0 168S-210 84 -210 0S-70 -168 0 -168S210 -168 210 0Z"/></g><g transform="translate(75 502) rotate(0)" fill="none" stroke="#afaf83" stroke-width="2.6"><path d="M25 0C25 20 8 20 0 20S-25 10 -25 0S-8 -20 0 -20S25 -20 25 0Z"/><path d="M50 0C50 40 16 40 0 40S-50 20 -50 0S-16 -40 0 -40S50 -40 50 0Z"/><path d="M75 0C75 60 25 60 0 60S-75 30 -75 0S-25 -60 0 -60S75 -60 75 0Z"/><path d="M100 0C100 80 33 80 0 80S-100 40 -100 0S-33 -80 0 -80S100 -80 100 0Z"/><path d="M125 0C125 100 41 100 0 100S-125 50 -125 0S-41 -100 0 -100S125 -100 125 0Z"/></g><g transform="translate(885 510) rotate(-12)" fill="none" stroke="#afaf83" stroke-width="2.6"><path d="M29 0C29 16 9 16 0 16S-29 8 -29 0S-9 -16 0 -16S29 -16 29 0Z"/><path d="M58 0C58 32 19 32 0 32S-58 16 -58 0S-19 -32 0 -32S58 -32 58 0Z"/><path d="M87 0C87 48 29 48 0 48S-87 24 -87 0S-29 -48 0 -48S87 -48 87 0Z"/><path d="M116 0C116 64 38 64 0 64S-116 32 -116 0S-38 -64 0 -64S116 -64 116 0Z"/><path d="M145 0C145 80 48 80 0 80S-145 40 -145 0S-48 -80 0 -80S145 -80 145 0Z"/><path d="M174 0C174 96 58 96 0 96S-174 48 -174 0S-58 -96 0 -96S174 -96 174 0Z"/></g><g transform="translate(475 -55) rotate(0)" fill="none" stroke="#afaf83" stroke-width="2.6"><path d="M32 0C32 22 10 22 0 22S-32 11 -32 0S-10 -22 0 -22S32 -22 32 0Z"/><path d="M64 0C64 44 21 44 0 44S-64 22 -64 0S-21 -44 0 -44S64 -44 64 0Z"/><path d="M96 0C96 66 32 66 0 66S-96 33 -96 0S-32 -66 0 -66S96 -66 96 0Z"/><path d="M128 0C128 88 42 88 0 88S-128 44 -128 0S-42 -88 0 -88S128 -88 128 0Z"/><path d="M160 0C160 110 53 110 0 110S-160 55 -160 0S-53 -110 0 -110S160 -110 160 0Z"/><path d="M192 0C192 132 64 132 0 132S-192 66 -192 0S-64 -132 0 -132S192 -132 192 0Z"/></g><path d="M-14 72Q230 338 401 289T675 324T950 367" fill="none" stroke="#80bdc4" stroke-width="22" /><path d="M72 439Q99 182 390 243T575 142T849 45" fill="none" stroke="#8b532c" stroke-width="7" stroke-dasharray="14 17"/><rect x="460" y="0" width="230" height="235" rx="0" fill="#ffbb5966"/><path d="M230 0V470M460 0V470M690 0V470M0 235H920" fill="none" stroke="#364839" stroke-width="4" /><circle cx="575" cy="142" r="40" fill="#fff"/><circle cx="575" cy="142" r="30" fill="#c33216"/><circle cx="575" cy="142" r="10" fill="white"/></svg><div class="row"><span>מקום התצפית האחרון</span><span>מפה להמחשה</span></div></figure>
+<p>מסמנים במפה את המקום שבו ראו אותו בפעם האחרונה.</p></main>
+<footer>מחלקים את השטח לריבועים קטנים.</footer></section>
+<section class="timeline">
+<header><span>נטע שגב</span><b>החלפת סוללה</b></header>
+<main><h2>מי מחליף סוללה?</h2>
+<figure><svg viewBox="0 0 920 310" role="img" aria-label="בהמראה הסוללה מלאה. בשעת ההחלפה כמעט התרוקנה ועוברים לסוללה מלאה." fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(690 107)"><rect width="166" height="98" rx="15" fill="var(--bg)"/><path d="M177 35V63" stroke-width="14"/><rect x="13" y="14" width="30" height="70" rx="4" fill="var(--accent)" stroke="none"/><rect x="49" y="14" width="30" height="70" rx="4" fill="var(--accent)" stroke="none"/><rect x="85" y="14" width="30" height="70" rx="4" fill="var(--accent)" stroke="none"/><rect x="121" y="14" width="30" height="70" rx="4" fill="var(--accent)" stroke="none"/></g><g transform="translate(350 107)"><rect width="166" height="98" rx="15" fill="var(--bg)"/><path d="M177 35V63" stroke-width="14"/><rect x="13" y="14" width="16" height="70" rx="4" fill="var(--accent)" stroke="none"/></g><g transform="translate(48 107)"><rect width="166" height="98" rx="15" fill="var(--bg)"/><path d="M177 35V63" stroke-width="14"/><rect x="13" y="14" width="30" height="70" rx="4" fill="var(--accent)" stroke="none"/><rect x="49" y="14" width="30" height="70" rx="4" fill="var(--accent)" stroke="none"/><rect x="85" y="14" width="30" height="70" rx="4" fill="var(--accent)" stroke="none"/><rect x="121" y="14" width="30" height="70" rx="4" fill="var(--accent)" stroke="none"/></g><g transform="translate(519 93)"><circle r="55" fill="var(--bg)"/><path d="M0 -33.0V0L24.2 13.2" stroke="var(--accent)"/></g><path d="M809 264H87l26 -26M87 264l26 26"/><circle cx="780" cy="264" r="17" fill="var(--accent)" stroke="var(--bg)"/><circle cx="460" cy="264" r="17" fill="var(--accent)" stroke="var(--bg)"/><circle cx="140" cy="264" r="17" fill="var(--accent)" stroke="var(--bg)"/></svg><div class="row stages"><span>בהמראה</span><span>בשעת ההחלפה</span><span>סוללה חדשה</span></div></figure>
+<p>לפני ההמראה מסכמים בצוות מי יחליף את הסוללה ומתי.</p></main>
+<footer>אדם אחד אחראי להחלפה בשעה קבועה.</footer></section>
+<section class="end dark">
+<header><span>נטע שגב</span><b>חיפוש מטיילים</b></header>
+<main><h2>איזו בדיקה<br>הייתם <em>מוסיפים?</em></h2>
+<figure><svg viewBox="0 0 920 240" role="img" aria-label="אור, לבוש, מפה וסוללה. איזו בדיקה חסרה?" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(815 120)"><circle r="31"/><path d="M0 -50v-16M0 50v16M50 0h16M-50 0h-16M35 35l12 12M-35 -35l-12 -12M35 -35l12 -12M-35 35l-12 12"/></g><g transform="translate(631 120)"><path d="M-22 -48Q0 -15 22 -48L62 -22 46 9 32 0V52H-32V0L-46 9 -62 -22Z"/></g><g transform="translate(447 120)"><path d="M-56 -38l36 -15 40 15 36 -15V38L20 53 -20 38 -56 53ZM-20 -53V38M20 -38V53"/></g><g transform="translate(263 120)"><g transform="scale(.6) translate(-88 -49)"><rect width="166" height="98" rx="15" fill="var(--bg)"/><path d="M177 35V63" stroke-width="14"/><rect x="13" y="14" width="30" height="70" rx="4" fill="var(--accent)" stroke="none"/><rect x="49" y="14" width="30" height="70" rx="4" fill="var(--accent)" stroke="none"/><rect x="85" y="14" width="30" height="70" rx="4" fill="var(--accent)" stroke="none"/><rect x="121" y="14" width="30" height="70" rx="4" fill="var(--accent)" stroke="none"/></g></g><g stroke="var(--accent)"><rect x="10" y="18" width="150" height="204" rx="32" stroke-dasharray="10 15"/><path d="M56 99a29 29 0 1 1 42 26Q85 131 85 144M85 167v1" stroke-width="13"/></g></svg></figure></main>
+<footer>נטע שגב, מפעילת רחפנים לחיפוש מטיילים</footer></section>
+</body></html>
