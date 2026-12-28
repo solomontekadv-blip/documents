@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "find-skills": {
+      "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "computedHash": "049631f8f56e3cab50f24a50e0f05aaa2ba8f0181e68e15b4566dad0e5c03883",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "li-human": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "beae3f67b78f0be72b7026fec0df546ed001bc95a77685b007052310d6a19ab7",
+      "skillPath": "skills/li-human/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
+      "sourceType": "github"
+    },
+    "li-post": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "86e90c1d446f1cba9d45f6ba420a9886fd3d91177b1850f6e2f18b1899905329",
+      "skillPath": "skills/li-post/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
