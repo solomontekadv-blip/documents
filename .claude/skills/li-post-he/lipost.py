@@ -68,6 +68,8 @@ CONCRETE_RE = re.compile(r"\$\s?\d|\b\d[\d,.]*\b|(?<!^)\b[A-Z][a-z]{2,}\b", re.M
 # post is about law in the first place.
 DISCLAIMER_RE = re.compile(r"מידע\s+כללי|(?:לא|אינו|אינה|איננו)\s+(?:מהוו[הא]\s+)?ייעוץ|not legal advice|general information",
                            re.IGNORECASE)
+# Words that mean the post is explaining how the law works, not only naming the field.
+EXPLAINER_RE = re.compile(r"(?<![א-ת])(?:[ובלמשכה]{1,3})?(?:חוק|סעיף|תקנה|פסיקה|הפסיקה|זכאי|זכאית|זכאים|חובה|אסור|מותר|תוקף|הליך|ההליך|שלבים|מסמכים|נוטריון|אישור\s+בית|קובע|קובעת|נדרש|נדרשת)(?![א-ת])")
 LEGAL_RE = re.compile(r"(?<![א-ת])(?:[ובלמשכה]{1,3})?(?:הסכם|גירושין|גירושים|משמורת|מזונות|צוואה|ירושה|תביעה|חוק|פסק|בית\s+(?:ה)?משפט|בית\s+(?:ה)?דין|רבני|הסדרי\s+שהות|חלוקת\s+רכוש|איזון\s+משאבים|כתובה|גט)(?![א-ת])")
 
 ASKS = [
@@ -171,6 +173,11 @@ def analyse(text, keywords=None, run_ethics=True, sponsored=False):
                 taken.append(m.span())
                 if name not in asks:
                     asks.append(name)
+    # A closing question is an ask whatever its words: the last non-empty,
+    # non-hashtag line ending on "?" counts as "answer a question".
+    tail = [l.strip() for l in lines if l.strip() and not l.strip().startswith("#")]
+    if tail and tail[-1].endswith("?") and "answer a question" not in asks:
+        asks.append("answer a question")
     filler = [t for t in tags if t.lower() in FILLER_TAGS]
     keywords = [k.strip() for k in (keywords or []) if k.strip()]
 
@@ -260,11 +267,13 @@ def analyse(text, keywords=None, run_ethics=True, sponsored=False):
         f"{len(emoji)} emoji, {density:.1f} per 100 characters" + (" - reads as decoration" if density > 2 else ""))
 
     legal_hits = len(LEGAL_RE.findall(he.analysis_text(stripped)))
-    if legal_hits >= 2 and not DISCLAIMER_RE.search(stripped):
-        add("DISCLAIMER", "WARN", f"{legal_hits} legal terms and no line saying this is general information, "
-                                  "not advice for a specific case")
+    explains = EXPLAINER_RE.search(he.analysis_text(stripped)) is not None
+    if legal_hits >= 2 and explains and not DISCLAIMER_RE.search(stripped):
+        add("DISCLAIMER", "WARN", f"{legal_hits} legal terms and the post explains law, but no line says this is "
+                                  "general information, not advice for a specific case")
     else:
-        add("DISCLAIMER", "PASS", "disclaimer present" if DISCLAIMER_RE.search(stripped) else "not a legal explainer")
+        add("DISCLAIMER", "PASS", "disclaimer present" if DISCLAIMER_RE.search(stripped)
+            else ("mentions the practice, explains no law" if legal_hits else "not a legal post"))
 
     if keywords:
         found = [k for k in keywords if keyword_found(k, stripped)]
